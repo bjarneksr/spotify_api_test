@@ -1,0 +1,70 @@
+.songList, .artistList {
+  list-style-type: none;
+  padding: 0;
+
+  display: flex;
+  align-items: flex-start;  
+  flex-wrap: wrap;
+}
+
+.artistItem {
+  width: 300px;
+  outline: 2px solid #1db954;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  padding: 10px;
+}   
+
+.artistImg {
+  width: 250px;
+  height: 250px;
+  margin-right: 10px;
+}
+
+
+.songItem {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+
+  width: 100%;
+  
+  
+  border-bottom: 1px solid #1db954;
+
+  margin: 10px;
+  padding-bottom: 5px;
+}
+
+.songImg {
+  width: 50px;
+  height: 50px;
+}
+
+.songInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.songName, .songArtists {
+  margin: 0;
+}
+
+.songName {
+  font-size: 1.25em;
+  padding-left: .5em;
+}
+.songArtists {
+  font-size: .75em;
+  padding-left: 1.5em;
+}
+
+.songDuration {
+  margin-left: auto;
+  margin-right: 25px;
+}
