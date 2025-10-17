@@ -1,0 +1,59 @@
+@import 'index.css';
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: left;
+}
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+}
+
+
+.navBar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  position: sticky;
+  top: 0;
+}
+
+.topNav, .subNav {
+  list-style-type: none;
+  padding: 10px;
+
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  border-bottom: 2px solid #1DB954;
+}
+
+.numberScope, .timeScope {
+  margin: .25em;
+  padding: .25em;
+}
+
+
+
+.logInOut, .navButton, .scopeNav, .timeNav {
+  background-color: #363946;
+  outline: 2px solid #1DB954;
+  font-family: 'Quicksand', sans-serif;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.navButton.active, .scopeNav.active, .timeNav.active {
+  background-color: #1DB954;
+}

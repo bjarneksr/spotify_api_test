@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'Quicksand';
+  src: url('/fonts/Quicksand-VariableFont_wght.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit-VariableFont_wght.ttf');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  color: #f7f9f9; 
+  background-color: #363946;
+  font-family: 'Quicksand', sans-serif;
+}

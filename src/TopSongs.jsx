@@ -1,17 +1,17 @@
 import react, { use, useEffect, useState } from 'react';
-import './TopSongs.css';
+import './css/TopEntries.css';
 
-function TopSongs({ accessToken, scopes}) {
+function TopSongs({ accessToken, scopes, timeScope}) {
     const [topSongs, setTopSongs] = useState([]);
-    const [genres, setGenres] = useState([]);
 
 
     useEffect(() => {
         if(! accessToken) return;
 
         const fetchTopSongs = async () => {
+            console.log(timeScope);
             try {
-                const response = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=${scopes}`, {
+                const response = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=${scopes}&time_range=${timeScope}`, {
                     headers: {
                         Authorization: `Bearer ${accessToken}`
                     }
@@ -29,38 +29,7 @@ function TopSongs({ accessToken, scopes}) {
         };
 
         fetchTopSongs();
-    }, [accessToken, scopes])
-
-    useEffect(() => {
-        if (topSongs.length === 0) return;
-
-        const fetchGenres = async () => {
-            try {
-                const artistIds = topSongs.map(song => song.artists[0].id).join(',');
-                const response = await fetch(`https://api.spotify.com/v1/artists?ids=${artistIds}`, {
-                    headers: {
-                        Authorization: `Bearer ${accessToken}`
-                    }
-                });
-                console.log(artistIds);
-                
-                if (!response.ok) {
-                    throw new Error('Fehler beim Abrufen der Künstler-Genres');
-                }
-
-                const data = await response.json();
-                const allGenres = data.artists.flatMap(artist => artist.genres);
-                const uniqueGenres = [...new Set(allGenres)];
-                setGenres(uniqueGenres);
-                console.log('Genres:', uniqueGenres);
-                
-            } catch (error) {
-                console.error('Error fetching genres:', error);
-            }
-        };
-
-        fetchGenres();
-    }, [topSongs, accessToken]);
+    }, [accessToken, scopes, timeScope])
 
     let getFormatedDuration = (song) => {
         let durationInS = song.duration_ms / 1000;
@@ -72,7 +41,7 @@ function TopSongs({ accessToken, scopes}) {
     return (
         <div>
             {topSongs.length === 0 ? (
-                <p>Lade deine Top Songs...</p>
+                <p>Lade deine meistgehörten Songs...</p>
             ) : (
                 <>
                     <h2>Deine Top-Songs:</h2>
